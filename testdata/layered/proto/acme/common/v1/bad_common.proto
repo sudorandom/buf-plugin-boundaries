@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package acme.common.v1;
+
+import "acme/public/v1/catalog.proto";
+
+message BrokenCommon {
+  acme.public.v1.CatalogItem item = 1;
+}

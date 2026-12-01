@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package shop.shared.v1;
+
+message OrderId {
+  string value = 1;
+}

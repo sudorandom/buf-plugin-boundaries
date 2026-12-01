@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up tools via mise
+        uses: jdx/mise-action@v3
+
+      - name: Run Tests
+        run: just test
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up tools via mise
+        uses: jdx/mise-action@v3
+
+      - name: Run Linter
+        run: just lint
+
+  release-check:
+    name: Verify Release Config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up tools via mise
+        uses: jdx/mise-action@v3
+
+      - name: Check GoReleaser Config
+        run: goreleaser check

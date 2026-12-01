@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package acme.billing.v1internal;
+
+import "acme/common/v1/money.proto";
+import "acme/public/v1/catalog.proto";
+
+message LedgerEntry {
+  string entry_id = 1;
+  acme.common.v1.Money amount = 2;
+  acme.public.v1.CatalogItem item = 3;
+}

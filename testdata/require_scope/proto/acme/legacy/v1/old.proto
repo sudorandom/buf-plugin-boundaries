@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package acme.legacy.v1;
+
+message OldRecord {
+  string id = 1;
+}

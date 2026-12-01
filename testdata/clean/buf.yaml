@@ -1,0 +1,21 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+    - PACKAGE_BOUNDARY
+plugins:
+  - plugin: buf-plugin-boundaries
+    options:
+      require_scope: true
+      config: |
+        scopes:
+          - name: shared
+            match: ["shop.shared.**"]
+          - name: domain
+            match: ["shop.orders.**", "shop.inventory.**"]
+            can_import: ["shared"]
+          - name: gateway
+            match: ["shop.gateway.**"]
+            can_import: ["domain", "shared"]

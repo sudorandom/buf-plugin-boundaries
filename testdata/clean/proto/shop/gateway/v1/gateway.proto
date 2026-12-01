@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package shop.gateway.v1;
+
+import "shop/orders/v1/order.proto";
+import "shop/shared/v1/ids.proto";
+
+service GatewayService {
+  rpc FetchOrder(FetchOrderRequest) returns (FetchOrderResponse);
+}
+
+message FetchOrderRequest {
+  shop.shared.v1.OrderId id = 1;
+}
+
+message FetchOrderResponse {
+  shop.orders.v1.Order order = 1;
+}

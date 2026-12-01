@@ -1,0 +1,28 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - PACKAGE_BOUNDARY
+plugins:
+  - plugin: buf-plugin-boundaries
+    options:
+      config: |
+        scopes:
+          - name: common
+            match: ["acme.common.**", "acme.types.**"]
+          - name: private
+            match: ["**.*internal*.**", "acme.private.**"]
+            can_import: ["public", "common"]
+          - name: mobile
+            match: ["acme.mobile.**"]
+            can_import: ["public", "common"]
+          - name: desktop
+            match: ["acme.desktop.**"]
+            can_import: ["public", "common"]
+          - name: public
+            match: ["acme.public.**", "acme.*.v*"]
+            can_import: ["common"]
+          - name: other
+            match: ["**"]
+            can_import: ["public", "common"]

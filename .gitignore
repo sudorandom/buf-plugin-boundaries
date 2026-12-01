@@ -1,0 +1,21 @@
+# Binaries and build outputs
+/bin/
+/.bin/
+/dist/
+/buf-plugin-boundaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test artifacts
+*.test
+*.out
+coverage.txt
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp

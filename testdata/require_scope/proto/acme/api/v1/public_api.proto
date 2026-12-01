@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package acme.api.v1;
+
+import "google/protobuf/timestamp.proto";
+import "thirdparty/vendor/v1/ext.proto";
+
+message PublicStatus {
+  google.protobuf.Timestamp observed_at = 1;
+  thirdparty.vendor.v1.VendorTag tag = 2;
+}

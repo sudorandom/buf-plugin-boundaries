@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package acme.billing.v1;
+
+import "acme/billing/v1internal/ledger.proto";
+import "acme/common/v1/money.proto";
+
+message Invoice {
+  string invoice_id = 1;
+  acme.common.v1.Money total = 2;
+  acme.billing.v1internal.LedgerEntry leaked_entry = 3;
+}

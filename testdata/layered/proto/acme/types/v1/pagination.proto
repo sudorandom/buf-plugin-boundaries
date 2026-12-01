@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package acme.types.v1;
+
+message PageRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}

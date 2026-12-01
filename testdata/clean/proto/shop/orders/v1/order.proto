@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package shop.orders.v1;
+
+import "google/protobuf/timestamp.proto";
+import "shop/shared/v1/ids.proto";
+
+message Order {
+  shop.shared.v1.OrderId id = 1;
+  google.protobuf.Timestamp created_at = 2;
+}

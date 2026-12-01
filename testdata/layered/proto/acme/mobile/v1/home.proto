@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package acme.mobile.v1;
+
+import "acme/billing/v1internal/ledger.proto";
+import "acme/desktop/v1/workspace.proto";
+import "acme/public/v1/catalog.proto";
+
+message HomeScreen {
+  acme.public.v1.CatalogItem featured = 1;
+  acme.desktop.v1.WorkspaceView leaked_desktop = 2;
+  acme.billing.v1internal.LedgerEntry leaked_internal = 3;
+}

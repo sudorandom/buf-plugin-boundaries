@@ -1,0 +1,18 @@
+version: v2
+modules:
+  - path: proto
+  - path: vendor
+lint:
+  use:
+    - PACKAGE_BOUNDARY
+  ignore:
+    - vendor
+plugins:
+  - plugin: buf-plugin-boundaries
+    options:
+      require_scope: true
+      config: |
+        scopes:
+          - name: api
+            match: ["acme.api.**"]
+            exclude: ["**.experimental.**"]

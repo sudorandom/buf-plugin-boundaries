@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package thirdparty.vendor.v1;
+
+message VendorTag {
+  string name = 1;
+}

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package shop.orders.v1;
+
+import "shop/orders/v1/order.proto";
+import "shop/shared/v1/ids.proto";
+
+service OrderService {
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+}
+
+message GetOrderRequest {
+  shop.shared.v1.OrderId id = 1;
+}
+
+message GetOrderResponse {
+  Order order = 1;
+}

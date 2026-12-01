@@ -1,0 +1,6 @@
+[tools]
+go = "1.26.4"
+buf = "latest"
+golangci-lint = "latest"
+goreleaser = "latest"
+just = "latest"
